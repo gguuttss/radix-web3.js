@@ -30,7 +30,7 @@ export class InvalidEntityAddressError {
 
 export class GetLsulpValueService extends Context.Tag("GetLsulpValueService")<
   GetLsulpValueService,
-  (input: { at_ledger_state: AtLedgerState }) => Effect.Effect<
+  (input: { at_ledger_state?: AtLedgerState }) => Effect.Effect<
     {
       lsulpTotalSupply: BigNumber;
       dexValuationXrd: BigNumber;

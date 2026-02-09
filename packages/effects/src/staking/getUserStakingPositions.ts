@@ -39,7 +39,7 @@ export class GetUserStakingPositionsService extends Context.Tag(
   GetUserStakingPositionsService,
   (input: {
     addresses: string[];
-    at_ledger_state: AtLedgerState;
+    at_ledger_state?: AtLedgerState;
   }) => Effect.Effect<
     UserStakingPositionsOutput,
     | GetAllValidatorsError

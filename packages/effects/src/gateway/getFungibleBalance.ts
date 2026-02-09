@@ -27,7 +27,7 @@ type StateEntityDetailsOptionsParams = StateEntityDetailsParams["opt_ins"];
 export type StateEntityDetailsInput = {
   addresses: string[];
   options?: StateEntityDetailsOptionsParams;
-  at_ledger_state: AtLedgerState;
+  at_ledger_state?: AtLedgerState;
 };
 
 export class GetFungibleBalanceService extends Context.Tag(
@@ -83,6 +83,10 @@ export const GetFungibleBalanceLive = Layer.effect(
                 },
               });
 
+              const paginationState = {
+                state_version: results.ledger_state.state_version,
+              };
+
               return yield* Effect.all(
                 results.items.map((result) => {
                   return Effect.gen(function* () {
@@ -102,7 +106,7 @@ export const GetFungibleBalanceLive = Layer.effect(
                         address,
                         aggregation_level: aggregationLevel,
                         cursor: nextCursor,
-                        at_ledger_state: input.at_ledger_state,
+                        at_ledger_state: paginationState,
                       });
                       nextCursor = result.next_cursor;
                       allFungibleResources.push(...result.items);

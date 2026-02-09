@@ -30,7 +30,7 @@ export class GetEntityDetailsService extends Context.Tag(
   (
     input: GetEntityDetailsInput,
     options: GetEntityDetailsOptions,
-    at_ledger_state: AtLedgerState
+    at_ledger_state?: AtLedgerState
   ) => Effect.Effect<GetEntityDetailsResult, GetEntityDetailsError, never>
 >() {}
 

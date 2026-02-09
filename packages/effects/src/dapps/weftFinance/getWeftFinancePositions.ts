@@ -54,7 +54,7 @@ export class GetWeftFinancePositionsService extends Context.Tag(
   GetWeftFinancePositionsService,
   (input: {
     accountAddresses: string[];
-    at_ledger_state: AtLedgerState;
+    at_ledger_state?: AtLedgerState;
   }) => Effect.Effect<
     GetWeftFinancePositionsOutput[],
     | GetEntityDetailsError

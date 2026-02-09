@@ -54,7 +54,7 @@ export class GetRootFinancePositionsService extends Context.Tag(
   GetRootFinancePositionsService,
   (input: {
     accountAddresses: string[];
-    at_ledger_state: AtLedgerState;
+    at_ledger_state?: AtLedgerState;
   }) => Effect.Effect<
     GetRootFinancePositionsServiceOutput,
     | GetEntityDetailsError

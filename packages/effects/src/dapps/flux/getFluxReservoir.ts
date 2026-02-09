@@ -56,7 +56,7 @@ export class GetFluxReservoirService extends Context.Tag(
   GetFluxReservoirService,
   (input: {
     accountAddresses: string[];
-    at_ledger_state: AtLedgerState;
+    at_ledger_state?: AtLedgerState;
   }) => Effect.Effect<
     GetFluxReservoirServiceOutput,
     | FluxReservoirNotFoundError

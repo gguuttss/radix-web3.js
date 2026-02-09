@@ -49,7 +49,7 @@ export class GetNonFungibleBalanceService extends Context.Tag(
   GetNonFungibleBalanceService,
   (input: {
     addresses: string[];
-    at_ledger_state: AtLedgerState;
+    at_ledger_state?: AtLedgerState;
     options?: StateEntityDetailsOptionsParams;
   }) => Effect.Effect<
     { items: GetNonFungibleBalanceOutput },
@@ -99,9 +99,13 @@ export const GetNonFungibleBalanceLive = Layer.effect(
         ).pipe(
           Effect.map((results) => {
             const items = results.flatMap((result) => result.items);
+            const paginationState = results[0]
+              ? { state_version: results[0].ledger_state.state_version }
+              : undefined;
 
             return {
               items,
+              paginationState,
             };
           }),
           Effect.withSpan("getStateEntityDetails")
@@ -124,7 +128,7 @@ export const GetNonFungibleBalanceLive = Layer.effect(
               while (next_cursor) {
                 const nextBalances = yield* entityNonFungiblesPageService({
                   address,
-                  at_ledger_state: input.at_ledger_state,
+                  at_ledger_state: results.paginationState,
                   aggregation_level: aggregationLevel,
                   opt_ins: optIns,
                   cursor: next_cursor,
@@ -174,7 +178,7 @@ export const GetNonFungibleBalanceLive = Layer.effect(
                 const nftData = yield* entityNonFungibleDataService({
                   resource_address: nft.resourceAddress,
                   non_fungible_ids: nft.items,
-                  at_ledger_state: input.at_ledger_state,
+                  at_ledger_state: results.paginationState,
                 }).pipe(Effect.withSpan("entityNonFungibleDataService"));
 
                 const items: {

@@ -17,7 +17,7 @@ export class EntityFungiblesPageService extends Context.Tag(
   EntityFungiblesPageService,
   (
     input: Omit<EntityFungiblesPageParams, "at_ledger_state"> & {
-      at_ledger_state: AtLedgerState;
+      at_ledger_state?: AtLedgerState;
     }
   ) => Effect.Effect<
     StateEntityFungiblesPageResponse,

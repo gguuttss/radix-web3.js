@@ -30,7 +30,7 @@ export class GetComponentStateService extends Context.Tag(
   <T extends StructDefinition, R extends boolean>(input: {
     addresses: string[];
     schema: StructSchema<T, R>;
-    at_ledger_state: AtLedgerState;
+    at_ledger_state?: AtLedgerState;
     options?: GetEntityDetailsOptions;
   }) => Effect.Effect<
     {
@@ -58,7 +58,7 @@ export const GetComponentStateLive = Layer.effect(
 
     return <T extends StructDefinition, R extends boolean>(input: {
       addresses: string[];
-      at_ledger_state: AtLedgerState;
+      at_ledger_state?: AtLedgerState;
       schema: StructSchema<T, R>;
       options?: GetEntityDetailsOptions;
     }) => {

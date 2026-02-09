@@ -32,7 +32,7 @@ export class ConvertLsuToXrdService extends Context.Tag(
   ConvertLsuToXrdService,
   (input: {
     addresses: string[];
-    at_ledger_state: AtLedgerState;
+    at_ledger_state?: AtLedgerState;
   }) => Effect.Effect<
     {
       validatorAddress: string;

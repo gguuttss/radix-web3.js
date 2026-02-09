@@ -30,7 +30,7 @@ export class GetQuantaSwapBinMapService extends Context.Tag(
   GetQuantaSwapBinMapService,
   (input: {
     address: string;
-    at_ledger_state: AtLedgerState;
+    at_ledger_state?: AtLedgerState;
   }) => Effect.Effect<
     GetQuantaSwapBinMapServiceOutput,
     | FailedToParseComponentStateError

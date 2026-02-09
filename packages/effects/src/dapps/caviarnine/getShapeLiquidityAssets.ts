@@ -60,7 +60,7 @@ export class GetShapeLiquidityAssetsService extends Context.Tag(
   (input: {
     componentAddress: string;
     addresses: string[];
-    at_ledger_state: AtLedgerState;
+    at_ledger_state?: AtLedgerState;
     priceBounds: {
       lower: number;
       upper: number;

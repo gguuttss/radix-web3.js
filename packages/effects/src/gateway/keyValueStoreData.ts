@@ -18,7 +18,7 @@ export class KeyValueStoreDataService extends Context.Tag(
   KeyValueStoreDataService,
   (
     input: Omit<KeyValueStoreDataParams, "at_ledger_state"> & {
-      at_ledger_state: AtLedgerState;
+      at_ledger_state?: AtLedgerState;
     }
   ) => Effect.Effect<
     StateKeyValueStoreDataResponse,

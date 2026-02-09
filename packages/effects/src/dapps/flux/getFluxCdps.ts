@@ -31,7 +31,7 @@ export class InvalidFluxReceiptItemError extends Error {
 
 export type GetFluxCdpsServiceInput = {
   accountAddresses: string[];
-  at_ledger_state: AtLedgerState;
+  at_ledger_state?: AtLedgerState;
 };
 
 export type FluxCdpPosition = {
@@ -61,7 +61,7 @@ export class GetFluxCdpsService extends Context.Tag("GetFluxCdpsService")<
   GetFluxCdpsService,
   (input: {
     accountAddresses: string[];
-    at_ledger_state: AtLedgerState;
+    at_ledger_state?: AtLedgerState;
   }) => Effect.Effect<
     GetFluxCdpsServiceOutput,
     | GetEntityDetailsError

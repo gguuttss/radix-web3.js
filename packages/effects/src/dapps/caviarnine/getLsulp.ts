@@ -22,7 +22,7 @@ export type GetLsulpOutput = {
 export class GetLsulpService extends Context.Tag("GetLsulpService")<
   GetLsulpService,
   (input: {
-    at_ledger_state: AtLedgerState;
+    at_ledger_state?: AtLedgerState;
     addresses: string[];
   }) => Effect.Effect<
     GetLsulpOutput,

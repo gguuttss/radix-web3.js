@@ -28,7 +28,7 @@ export class GetShapeLiquidityClaimsService extends Context.Tag(
     componentAddress: string;
     liquidityReceiptResourceAddress: string;
     nonFungibleLocalIds: string[];
-    at_ledger_state: AtLedgerState;
+    at_ledger_state?: AtLedgerState;
   }) => Effect.Effect<
     {
       nonFungibleId: string;
