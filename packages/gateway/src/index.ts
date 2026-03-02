@@ -18,6 +18,5 @@ export * from './getResourceHolders';
 export * from './keyValueStoreData';
 export * from './keyValueStoreKeys';
 export * from './schemas';
-export * from './rola';
 export * from './sbor';
 export * from './previewTransaction';

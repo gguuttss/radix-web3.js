@@ -28,8 +28,6 @@
   },
   "dependencies": {
     "@radixdlt/babylon-gateway-api-sdk": "catalog:",
-    "@radixdlt/radix-engine-toolkit": "catalog:",
-    "@radixdlt/rola": "catalog:",
     "bignumber.js": "catalog:",
     "effect": "catalog:",
     "sbor-ez-mode": "workspace:*",
